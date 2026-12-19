@@ -16,7 +16,7 @@ const RL = CommonRLInterface
 # the value function.
 const EPISODE_LENGTH_BOUND = 400
 const n  = 2
-const q  = 50
+const q  = 251
 const lattice_dim = 2n
 const STEP_PENALTY = 0
 

@@ -8,7 +8,7 @@ netparams = NetLib.SimpleNetHP(
 
 self_play = SelfPlayParams(
   sim=SimParams(
-    num_games=5000,
+    num_games=16000,
     num_workers=128,
     batch_size=64,
     use_gpu=true,
