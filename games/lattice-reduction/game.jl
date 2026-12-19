@@ -7,7 +7,6 @@ using LLLplus
 using StaticArrays
 using LinearAlgebra
 using BlockDiagonals
-
 using CommonRLInterface
 
 const RL = CommonRLInterface
