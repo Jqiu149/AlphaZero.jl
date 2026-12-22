@@ -4,7 +4,7 @@ along with a library of standard architectures.
 """
 module KnetLib
 
-export SimpleNet, SimpleNetHP, ResNet, ResNetHP
+export SimpleNet, SimpleNetHP, ResNet, ResNetHP, TransformerNet, TransformerHP
 
 using ..AlphaZero
 
@@ -173,5 +173,7 @@ end
 
 include("architectures/simplenet.jl")
 include("architectures/resnet.jl")
+
+include("architectures/transformernet.jl")
 
 end

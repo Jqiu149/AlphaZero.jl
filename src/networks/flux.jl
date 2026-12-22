@@ -4,7 +4,8 @@ along with a library of standard architectures.
 """
 module FluxLib
 
-export SimpleNet, SimpleNetHP, ResNet, ResNetHP
+export SimpleNet, SimpleNetHP, ResNet, ResNetHP, TransformerNet, TransformerHP
+
 
 using ..AlphaZero
 
@@ -18,8 +19,10 @@ array_on_gpu(::Array) = false
 array_on_gpu(::CuArray) = true
 array_on_gpu(arr) = error("Usupported array type: ", typeof(arr))
 
-using Flux: relu, softmax, flatten
-using Flux: Chain, Dense, Conv, BatchNorm, SkipConnection
+
+
+using Flux: relu, softmax, flatten, LayerNorm
+using Flux: Chain, Dense, Conv, BatchNorm, SkipConnection, MultiHeadAttention
 
 #####
 ##### Flux Networks
