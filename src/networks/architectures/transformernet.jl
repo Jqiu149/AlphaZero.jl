@@ -1,10 +1,11 @@
 using Flux
-using PositionalEmbeddings:AbsEmbedding
+using PositionalEmbeddings:AbsolutePE
 
 
 @kwdef struct TransformerHP
-  n_layers:: Int
-  n_heads:: Int
+  nlayers:: Int
+  nheads:: Int
+  dense_intermediate_dim::Int
 end
 
 
@@ -17,30 +18,31 @@ mutable struct TransformerNet<: TwoHeadNetwork
 end
 
 
-function TransformerNetLayer(dim::Int, nheads::Int)
-  return Chain(SkipConnection(Chain(MultiHeadAttention(dim, nheads = nheads),LayerNorm(dim)), +),
-              SkipConnection(Chain(Dense(dim => dim, gelu),LayerNorm(dim)), +))
+function TransformerNetLayer(dim::Int, nheads::Int, dense_intermediate_dim:: Int)
+  return Chain(SkipConnection(Chain(MultiHeadAttention(dim, nheads = nheads),first, LayerNorm(dim)), +),
+	       SkipConnection(Chain(Dense(dim => dense_intermediate_dim, gelu),Dense(dense_intermediate_dim=> dim),LayerNorm(dim)), +))
 end
+
 
 function TransformerNet(gspec::AbstractGameSpec, hyper::TransformerHP)
   @assert length(GI.state_dim(gspec))== 2
-  hidden_dim = GI.state_dim(gspec)[2] #indim  ... tbh idk if we hwwant [1] or [2] but it's square so ig fine for us specifcally but.........
+  hidden_dim = GI.state_dim(gspec)[1] #indim  ... tbh idk if we hwwant [1] or [2] but it's square so ig fine for us specifcally but.........
   outdim = GI.num_actions(gspec)
 
   flattened_indim= prod(GI.state_dim(gspec))
 
 
-  transformer_layers = [TransformerNetLayer(hidden_dim, hyper.n_heads) for i in hyper.n_layers]
+  transformer_layers = [TransformerNetLayer(hidden_dim, hyper.nheads, hyper.dense_intermediate_dim) for i in 1:hyper.nlayers]
 
   common = Chain(
-                 AbsEmbedding(hidden_dim),
-                 transformer_layers,
-                 Flatten
+                 AbsolutePE(hidden_dim, 1024),
+                 transformer_layers...,
+                 flatten
                  )
 
   vhead = Chain(
                  Dense(flattened_indim, hidden_dim, relu),
-                 Dense(hidden_dim,div(hiden_dim,2),relu),
+                 Dense(hidden_dim,div(hidden_dim,2),relu),
                  Dense(div(hidden_dim,2) , 1)
                  )
   phead = Chain(

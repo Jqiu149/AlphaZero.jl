@@ -2,8 +2,9 @@ Network = NetLib.TransformerNet
 
 
 netparams = NetLib.TransformerHP(
-  n_layers = 4,
-  n_heads = 2,
+  nlayers = 4,
+  nheads = 2,
+  dense_intermediate_dim = 64
 )
 
 
