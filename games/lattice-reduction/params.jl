@@ -1,9 +1,12 @@
-Network = NetLib.SimpleNet
+Network = NetLib.TransformerNet
 
-netparams = NetLib.SimpleNetHP(
-  width=256,
-  depth_common=10,
-  use_batch_norm=true)
+
+
+
+netparams = NetLib.TransformerHP(
+  n_layers = 4,
+  n_heads = 2,
+)
 
 
 self_play = SelfPlayParams(
@@ -76,4 +79,4 @@ benchmark = [
     benchmark_sim)]
 
 experiment = Experiment(
-  "latticeEnv_3", GameSpec(), params, Network, netparams, benchmark)
+  "latticeEnv_ntransformerattempt", GameSpec(), params, Network, netparams, benchmark)
