@@ -143,4 +143,7 @@ Network.on_gpu(nn::TwoHeadNetwork) = array_on_gpu(nn.vhead[end].bias)
 include("architectures/simplenet.jl")
 include("architectures/resnet.jl")
 
+include("architectures/transformernet.jl")
+
+
 end
