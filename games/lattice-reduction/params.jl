@@ -8,11 +8,23 @@ netparams = NetLib.TransformerHP(
 )
 
 
+#=
+Network = NetLib.SimpleNet
+
+netparams = NetLib.SimpleNetHP(
+  width=100,
+  depth_common=4,
+  use_batch_norm=false)
+
+  =#
+
+
+
 self_play = SelfPlayParams(
   sim=SimParams(
-    num_games=16000,
-    num_workers=128,
-    batch_size=64,
+    num_games=5000,
+    num_workers=128, 
+    batch_size=128,
     use_gpu=true,
     reset_every=1,
     flip_probability=0.,
@@ -28,8 +40,8 @@ self_play = SelfPlayParams(
 arena = ArenaParams(
   sim=SimParams(
     num_games=300,
-    num_workers=10,
-    batch_size=10,
+    num_workers=15,
+    batch_size=15,
     use_gpu=true,
     reset_every=1,
     flip_probability=0.,
@@ -65,9 +77,9 @@ params = Params(
 
 benchmark_sim = SimParams(
   arena.sim;
-  num_games=50,
-  num_workers=10,
-  batch_size=10)
+  num_games=200,
+  num_workers=20,
+  batch_size=20)
 
 benchmark = [
   Benchmark.Single(
@@ -77,5 +89,13 @@ benchmark = [
     Benchmark.NetworkOnly(),
     benchmark_sim)]
 
+
+
+experiment = Experiment(
+  "latticeEnv_transformer_gram_matrix_attemtp", GameSpec(), params, Network, netparams, benchmark)
+
+
+#=
 experiment = Experiment(
   "latticeEnv_ntransformerattempt", GameSpec(), params, Network, netparams, benchmark)
+  =#

@@ -18,7 +18,7 @@ const EPISODE_LENGTH_BOUND = 400
 const n  = 2
 const q  = 251
 const lattice_dim = 2n
-const STEP_PENALTY = 0
+const STEP_PENALTY = 1e-5
 
 const E_ij_tuple = ( (i,j, sgn) for i=1:lattice_dim-1 for j=i+1:lattice_dim for sgn in (1,-1))
 const S_i_tuple = ( (i,0,2) for i=1:lattice_dim-1)
@@ -100,7 +100,7 @@ end
 
 
 RL.actions(env::LatticeEnv) = action_list
-RL.observe(env::LatticeEnv) = env.state
+RL.observe(env::LatticeEnv) = transpose(env.state)*env.state
 
 RL.terminated(env::LatticeEnv) =
   env.game_end || env.step > EPISODE_LENGTH_BOUND
@@ -144,7 +144,7 @@ end
 
 RL.player(env::LatticeEnv) = 1 # An MDP is a one player game
 RL.players(env::LatticeEnv) = [1]
-RL.observations(env::LatticeEnv) = [env.state]
+#RL.observations(env::LatticeEnv) = []
 RL.clone(env::LatticeEnv) = LatticeEnv(env.best_estimate, env.current_min, env.step, env.game_end, env.state)
 RL.state(env::LatticeEnv) = env.state
 RL.setstate!(env::LatticeEnv, s) = (env.state = s)

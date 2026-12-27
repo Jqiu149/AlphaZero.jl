@@ -24,6 +24,10 @@ function TransformerNetLayer(dim::Int, nheads::Int, dense_intermediate_dim:: Int
 end
 
 
+
+
+swap_dims_1_2(x) = permutedims(x, (2,1,3))
+
 function TransformerNet(gspec::AbstractGameSpec, hyper::TransformerHP)
   @assert length(GI.state_dim(gspec))== 2
   hidden_dim = GI.state_dim(gspec)[1] #indim  ... tbh idk if we hwwant [1] or [2] but it's square so ig fine for us specifcally but.........
@@ -31,11 +35,12 @@ function TransformerNet(gspec::AbstractGameSpec, hyper::TransformerHP)
 
   flattened_indim= prod(GI.state_dim(gspec))
 
-
   transformer_layers = [TransformerNetLayer(hidden_dim, hyper.nheads, hyper.dense_intermediate_dim) for i in 1:hyper.nlayers]
 
   common = Chain(
-                 AbsolutePE(hidden_dim, 1024),
+		 swap_dims_1_2,
+                 AbsolutePE(hidden_dim, hidden_dim),
+		 swap_dims_1_2,
                  transformer_layers...,
                  flatten
                  )
