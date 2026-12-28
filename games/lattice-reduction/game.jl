@@ -20,8 +20,16 @@ const q  = 251
 const lattice_dim = 2n
 const STEP_PENALTY = 1e-5
 
+
+
+#creating list of actions possible, each has associated 3 tuple. last entry tells you 'type''
+#E_i,j matrix action is a triple of i,j and the sign (adding or subtracting)
 const E_ij_tuple = ( (i,j, sgn) for i=1:lattice_dim-1 for j=i+1:lattice_dim for sgn in (1,-1))
+#S_i has first entry being 'i' and last entry a 2 to denote the type
 const S_i_tuple = ( (i,0,2) for i=1:lattice_dim-1)
+
+# the end game action is a triple of 000
+
 const action_list =  ((0,0,0), S_i_tuple..., E_ij_tuple...)
 
 
@@ -36,10 +44,9 @@ mutable struct World <: AbstractEnv
 end
 =#
 
-
 mutable struct LatticeEnv <: AbstractEnv
-  best_estimate:: Float32
-  current_min::Float32
+  best_estimate:: Float32#could probably be named better but is best inital estimate for the basis we stated with, from LLL rn
+  current_min::Float32 
   step :: Int
   game_end:: Bool
   state::SMatrix{lattice_dim, lattice_dim, Int,lattice_dim^2}
@@ -81,7 +88,6 @@ end
 
 
 function RL.reset!(env::LatticeEnv)
-
   A = SMatrix{n, n, Int}(rand(0:q-1, n, n))
   M = Transpose( SMatrix{lattice_dim, lattice_dim, Int}([ q*I zeros(n,n) ;
         A I ]))
@@ -139,8 +145,16 @@ end
     old_min = env.current_min
     env.current_min = minimum(norm, eachcol(env.state))
 
-    return env.best_estimate/old_min    -env.best_estimate/env.current_min      -STEP_PENALTY
+    return env.best_estimate/current_min -env.best_estimate/env. old_min  -STEP_PENALTY
 end
+
+
+
+#i keep thinking i'vewritten the reward wrong so like writing work to double check...
+# basically we want a states reward to be bascially LLL_estimate / min_current_vector
+# so like return from going from state to another is difference in those / change in score./value of the two positiosn.
+# which is.... resulting place score subtract place came from?
+
 
 RL.player(env::LatticeEnv) = 1 # An MDP is a one player game
 RL.players(env::LatticeEnv) = [1]
