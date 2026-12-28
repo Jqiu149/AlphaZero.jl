@@ -145,7 +145,7 @@ end
     old_min = env.current_min
     env.current_min = minimum(norm, eachcol(env.state))
 
-    return env.best_estimate/current_min -env.best_estimate/env. old_min  -STEP_PENALTY
+    return env.best_estimate/env.current_min -env.best_estimate/old_min  -STEP_PENALTY
 end
 
 

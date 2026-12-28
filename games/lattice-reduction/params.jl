@@ -92,10 +92,6 @@ benchmark = [
 
 
 experiment = Experiment(
-  "latticeEnv_transformer_gram_matrix_attemtp", GameSpec(), params, Network, netparams, benchmark)
+  "latticeEnv_transformer_0", GameSpec(), params, Network, netparams, benchmark)
 
-
-#=
-experiment = Experiment(
-  "latticeEnv_ntransformerattempt", GameSpec(), params, Network, netparams, benchmark)
-  =#
+#
